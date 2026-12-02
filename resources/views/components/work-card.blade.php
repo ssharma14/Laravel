@@ -9,7 +9,7 @@
 <article class="project-card" data-cursor="view">
     <!-- Project Image -->
     <div class="project-image">
-        <img src="{{ asset($work->img_path) }}" alt="{{ $work->title }}" loading="lazy" />
+        <img src="{{ $work->imageUrl() }}" alt="{{ $work->title }}" loading="lazy" />
     </div>
 
     <!-- Project Info -->

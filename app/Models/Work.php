@@ -21,4 +21,22 @@ class Work extends Model
         'sort_order',
         'published_at',
     ];
+
+    /**
+     * Public URL of the work's image.
+     *
+     * Seeded works use absolute public paths ("/images/x.png") or full URLs;
+     * images uploaded in the admin are stored on the public disk
+     * ("img_paths/x.png") and served through the /storage symlink.
+     */
+    public function imageUrl(): string
+    {
+        $path = (string) $this->img_path;
+
+        if (str_starts_with($path, '/') || preg_match('#^https?://#', $path)) {
+            return asset($path);
+        }
+
+        return asset('storage/'.$path);
+    }
 }
