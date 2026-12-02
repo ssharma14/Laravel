@@ -9,9 +9,9 @@
             <strong>{{ $email }}</strong>
         </li>
     @endif
-    @if($subject)
+    @if($topic)
         <li>
-            <strong>{{ $subject }}</strong>
+            <strong>{{ $topic }}</strong>
         </li>
     @endif
     <hr>
