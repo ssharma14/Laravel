@@ -13,7 +13,7 @@
                     <x-form.input name="img_path" type="file" :value="old('img_path', $work->img_path)" />
                 </div>
 
-                <img src="{{ asset('storage/' . $work->img_path) }}" alt="" class="ml-6" width="100">
+                <img src="{{ $work->imageUrl() }}" alt="" class="ml-6" width="100">
             </div>
 
             <x-form.textarea name="description" required>{{ old('description', $work->description) }}</x-form.textarea>
