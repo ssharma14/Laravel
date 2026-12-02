@@ -17,7 +17,7 @@ class ContactController extends Controller
 
     public function store(ContactRequest $request)
     {
-        Mail::to('sshrishti14@gmail.com')->send(new ContactMail($request->validated()));
+        Mail::to(config('contact.recipient'))->send(new ContactMail($request->validated()));
 
         $message = 'Thank you! Your submission has been received!';
 

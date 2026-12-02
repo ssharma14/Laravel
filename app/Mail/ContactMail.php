@@ -12,7 +12,7 @@ class ContactMail extends Mailable
 
     public $name;
     public $email;
-    public $subject;
+    public $topic;
     public $messageLines;
 
     /**
@@ -24,7 +24,8 @@ class ContactMail extends Mailable
     {
         $this->name = $validatedData['name'];
         $this->email = $validatedData['email'];
-        $this->subject = $validatedData['subject'];
+        $this->topic = $validatedData['subject'] ?? null;
+        $this->subject('Website contact: '.($this->topic ?: 'New message'));
         $this->messageLines = explode("\n", $validatedData['message']);
     }
 
@@ -35,6 +36,9 @@ class ContactMail extends Mailable
      */
     public function build()
     {
-        return $this->from($this->email)->view('mail-template');
+        // Send from our own address (Gmail rejects/spam-flags mail "from" other
+        // domains) and reply to the visitor instead.
+        return $this->replyTo($this->email, $this->name)
+            ->view('mail-template');
     }
 }
