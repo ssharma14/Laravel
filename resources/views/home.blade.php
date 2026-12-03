@@ -25,7 +25,7 @@
 
                     <p>I work across the stack with JavaScript, TypeScript, React, PHP, and ASP.NET C#, building REST APIs and reusable, scalable application architecture. I'm just as comfortable troubleshooting tricky production issues as I am shaping component systems documented in Storybook, collaborating with cross-functional Agile teams along the way.</p>
 
-                    <p>I've delivered award-winning projects including <a href="https://www.ogilvielaw.com/" target="_blank">Ogilvie</a> (ACE Award for best website under 50K), <a href="https://mcsnet.ca/" target="_blank">MCSnet</a>, <a href="https://kagcanada.ca/" target="_blank">KAG Canada</a>, and <a href="https://alwaysplumbing.ca/" target="_blank">Always Plumbing & Heating</a>.</p>
+                    <p>I've delivered award-winning projects including <a href="https://www.ogilvielaw.com/" target="_blank">Ogilvie</a> (ACE Award for best website under $50K), <a href="https://mcsnet.ca/" target="_blank">MCSnet</a>, <a href="https://kagcanada.ca/" target="_blank">KAG Canada</a>, and <a href="https://alwaysplumbing.ca/" target="_blank">Always Plumbing & Heating</a>.</p>
 
                     <p>When I'm not coding, you'll find me trekking through nature trails, sketching new ideas, or exploring Edmonton's food scene.</p>
                 </div>
