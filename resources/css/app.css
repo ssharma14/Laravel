@@ -42,24 +42,15 @@ html {
     scroll-behavior: smooth;
 }
 
-html.lenis, html.lenis body {
-    height: auto;
+/* In-page links land below the fixed header. */
+section[id] {
+    scroll-margin-top: 50px;
 }
 
-.lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-    overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-    pointer-events: none;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 body {
@@ -73,7 +64,7 @@ body {
 
 #smooth-wrapper {
     /* `clip` contains horizontal overflow without creating a scroll container,
-       so descendant `position: sticky` (the section stacking) still works. */
+       so descendant `position: sticky` still works. */
     overflow: clip;
 }
 
@@ -534,7 +525,6 @@ body.is-loading .site-header {
    ABOUT SECTION
    ========================================== */
 
-/* The stacking base layer — later sections scroll up and cover it. */
 .about-section {
     padding: 8rem 2rem;
     position: relative;
@@ -862,27 +852,61 @@ body.is-loading .site-header {
     color: var(--color-accent);
 }
 
-/* Vertical work list — one project per row */
+/* Featured projects — one centred column on phones and tablets. From 1000px the
+   first project spans the full width and the next two sit side by side below it;
+   from 1200px the first card puts its screenshot beside the text. */
 .work-list {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 640px);
+    justify-content: center;
+    gap: 1.5rem;
     padding: 0 1.5rem;
-    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 @media (min-width: 768px) {
     .work-list {
-        gap: 5rem;
-        padding: 0 2rem;
+        gap: 2rem;
+        padding: 0 4rem;
     }
 }
 
-/* Project cards — split layout: image panel + details panel */
+@media (min-width: 1000px) {
+    .work-list {
+        grid-template-columns: repeat(2, 1fr);
+        justify-content: stretch;
+    }
+
+    .work-list .project-card:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1200px) {
+    .work-list {
+        padding: 0 6rem;
+    }
+
+    /* Wide screens: screenshot beside the text, filling the card's full height. */
+    .work-list .project-card:first-child {
+        flex-direction: row;
+    }
+
+    .work-list .project-card:first-child .project-image {
+        flex: 0 0 58%;
+        aspect-ratio: auto;
+        min-height: 100%;
+    }
+
+    .work-list .project-card:first-child .project-image::after {
+        box-shadow: inset -1px 0 0 var(--color-border);
+    }
+}
+
+/* Project cards — screenshot on top, details below */
 .project-card {
     width: 100%;
-    max-width: 560px;
     position: relative;
     cursor: none;
     display: flex;
@@ -891,21 +915,8 @@ body.is-loading .site-header {
     border: 1px solid var(--color-border);
     border-radius: 14px;
     overflow: hidden;
-    transition: border-color 0.4s ease, transform 0.6s var(--ease-out-quart);
-}
-
-@media (min-width: 768px) {
-    .project-card {
-        flex-direction: row;
-        max-width: 1000px;
-        min-height: 420px;
-    }
-}
-
-@media (min-width: 1024px) {
-    .project-card {
-        max-width: 1250px;
-    }
+    /* No transform transition here: it would fight the GSAP reveal and leave cards offset. */
+    transition: border-color 0.4s ease;
 }
 
 .project-card:hover {
@@ -921,39 +932,29 @@ body.is-loading .site-header {
     background: #000000;
 }
 
-@media (min-width: 768px) {
-    .project-image {
-        flex: 0 0 66%;
-        aspect-ratio: auto;
-        min-height: 100%;
-    }
-}
-
 .project-image img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    /* Show the whole project screenshot, centered — never a zoomed crop. */
-    object-fit: contain;
-    object-position: center;
-    padding: 1.25rem;
-    box-sizing: border-box;
+    /* Screenshots are 16:10 and fill the frame edge to edge, anchored to the
+       top so the app's header stays visible when the frame is taller. */
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s var(--ease-out-quart);
 }
 
-/* Hairline seam between panels */
+.project-card:hover .project-image img {
+    transform: scale(1.02);
+}
+
+/* Hairline seam between screenshot and details */
 .project-image::after {
     content: '';
     position: absolute;
     inset: 0;
-    box-shadow: inset -1px 0 0 var(--color-border);
+    box-shadow: inset 0 -1px 0 var(--color-border);
     pointer-events: none;
-}
-
-@media (max-width: 767px) {
-    .project-image::after {
-        box-shadow: inset 0 -1px 0 var(--color-border);
-    }
 }
 
 /* Details panel */
@@ -967,7 +968,7 @@ body.is-loading .site-header {
 
 @media (min-width: 1024px) {
     .project-info {
-        padding: 2.5rem;
+        padding: 2rem;
     }
 }
 
@@ -1018,12 +1019,11 @@ body.is-loading .site-header {
     margin-bottom: 1.5rem;
 }
 
-/* Push tech tags + links to the bottom of the panel */
+/* Tags sit right under the description */
 .project-tech {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: auto;
 }
 
 .project-tech span {
@@ -1042,10 +1042,11 @@ body.is-loading .site-header {
     color: #aaaaaa;
 }
 
+/* Links pinned to the bottom, so side-by-side cards line up */
 .project-links {
     display: flex;
     gap: 1.5rem;
-    margin-top: 1.5rem;
+    margin-top: auto;
     padding-top: 1.25rem;
     border-top: 1px solid var(--color-border);
     /* Sit above the stretched card link so these stay individually clickable */
@@ -1070,6 +1071,107 @@ body.is-loading .site-header {
 .project-link svg {
     width: 16px;
     height: 16px;
+}
+
+/* More work — compact rows under the featured cards */
+.more-work {
+    max-width: 1400px;
+    margin: 6rem auto 0;
+    padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .more-work {
+        padding: 0 4rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .more-work {
+        padding: 0 6rem;
+    }
+}
+
+.more-work-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 1.5rem;
+}
+
+.more-work-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.more-work-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+    .more-work-item {
+        grid-template-columns: minmax(12rem, 1fr) 2fr 10rem;
+        align-items: baseline;
+        gap: 2rem;
+    }
+}
+
+.more-work-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.more-work-title a {
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+.more-work-title a:hover {
+    color: var(--color-accent);
+}
+
+.more-work-title a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.more-work-description {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.more-work-body .project-tech {
+    margin-top: 0.75rem;
+}
+
+/* Keep a minimum space between the tags and the links divider */
+.project-info .project-tech {
+    margin-bottom: 1.5rem;
+}
+
+.more-work-links {
+    display: flex;
+    gap: 1.5rem;
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .more-work-links {
+        justify-content: flex-end;
+    }
 }
 
 /* ==========================================
@@ -1362,7 +1464,7 @@ body.is-loading .site-header {
     }
 }
 
-/* Project card reveal — hidden until the scroll-reveal animation runs */
+/* Project cards fade in on scroll (see setupWorkReveal in app.js) */
 .project-card {
     will-change: transform, opacity;
 }

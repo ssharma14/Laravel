@@ -1,7 +1,6 @@
 import './bootstrap';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -340,7 +339,7 @@ class HeroAnimations {
             'Frontend Developer',
             'React Specialist',
             'Drupal Expert',
-            'Freelancer'
+            'Full Stack Developer'
         ];
 
         let currentIndex = 0;
@@ -366,8 +365,7 @@ class HeroAnimations {
 }
 
 class ScrollAnimations {
-    constructor(lenis) {
-        this.lenis = lenis;
+    constructor() {
         this.init();
     }
 
@@ -376,7 +374,6 @@ class ScrollAnimations {
         this.animateSkillsMarquee();
         this.animateWorkSection();
         this.animateContactSection();
-        this.setupSectionStacking();
         this.setupScrollSpy();
     }
 
@@ -410,39 +407,6 @@ class ScrollAnimations {
                         if (self.isActive) setActive(id);
                     }
                 });
-            });
-        });
-    }
-
-    setupSectionStacking() {
-        if (window.innerWidth < 1024) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        // Pin the last section of each layer so the next one slides up and covers
-        // it. About stays unpinned so Skills rides over the banner with it.
-        // Full-height sections pin at 'bottom bottom'; the shorter skills marquee
-        // pins at 'center center' so it's centred before Projects covers it.
-        const covered = [
-            { selector: '.hero', start: 'bottom bottom' },
-            { selector: '.skills-marquee-section', start: 'center center', requireFit: true },
-            { selector: '.work-section', start: 'bottom bottom' },
-        ];
-        covered.forEach(({ selector, start, requireFit }) => {
-            const el = document.querySelector(selector);
-            if (!el) return;
-
-            // If a section is taller than the viewport, don't pin it — the overlap
-            // would hide its lower rows before they can be read.
-            if (requireFit && el.offsetHeight > window.innerHeight - 40) return;
-
-            ScrollTrigger.create({
-                trigger: el,
-                start,
-                end: '+=' + window.innerHeight,
-                pin: true,
-                pinSpacing: false,
-                anticipatePin: 1,
-                invalidateOnRefresh: true
             });
         });
     }
@@ -572,20 +536,22 @@ class ScrollAnimations {
 
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        cards.forEach((card, index) => {
-            // Alternate the slide direction so cards zig-zag in from each side.
-            gsap.from(card, {
-                scrollTrigger: {
-                    trigger: card,
-                    start: 'top 82%',
-                    once: true
-                },
-                opacity: 0,
-                y: 70,
-                x: reduceMotion ? 0 : (index % 2 === 0 ? -48 : 48),
-                duration: 1,
-                ease: 'power3.out'
-            });
+        if (reduceMotion) return;
+
+        // Fade the featured cards up together, slightly staggered.
+        gsap.from(cards, {
+            scrollTrigger: {
+                trigger: '.work-list',
+                start: 'top 85%',
+                once: true
+            },
+            opacity: 0,
+            y: 40,
+            duration: 0.8,
+            stagger: 0.12,
+            ease: 'power3.out',
+            // Remove the inline styles afterwards so every card settles exactly in place.
+            clearProps: 'transform,opacity'
         });
     }
 
@@ -647,9 +613,8 @@ class ScrollAnimations {
 }
 
 class HeaderScroll {
-    constructor(lenis) {
+    constructor() {
         this.header = document.querySelector('.site-header');
-        this.lenis = lenis;
 
         if (this.header) {
             this.init();
@@ -657,9 +622,9 @@ class HeaderScroll {
     }
 
     init() {
-        this.lenis.on('scroll', ({ scroll }) => {
-            this.header.classList.toggle('scrolled', scroll > 100);
-        });
+        const update = () => this.header.classList.toggle('scrolled', window.scrollY > 100);
+        window.addEventListener('scroll', update, { passive: true });
+        update();
     }
 }
 
@@ -698,56 +663,14 @@ class MobileNav {
     }
 }
 
-class SmoothScrollLinks {
-    constructor(lenis) {
-        this.lenis = lenis;
-        this.init();
-    }
-
-    init() {
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = anchor.getAttribute('href');
-                const target = document.querySelector(targetId);
-
-                if (target) {
-                    this.lenis.scrollTo(target, {
-                        offset: -50,
-                        duration: 1.5
-                    });
-                }
-            });
-        });
-    }
-}
-
 document.addEventListener('DOMContentLoaded', () => {
-    const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        direction: 'vertical',
-        gestureDirection: 'vertical',
-        smooth: true,
-        smoothTouch: false,
-        touchMultiplier: 2,
-    });
-
-    // Drive Lenis from GSAP's ticker and keep ScrollTrigger in sync.
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
     new RevealAnimation();
     new CustomCursor();
     new MagneticButtons();
     new HeroAnimations();
-    new ScrollAnimations(lenis);
-    new HeaderScroll(lenis);
+    new ScrollAnimations();
+    new HeaderScroll();
     new MobileNav();
-    new SmoothScrollLinks(lenis);
 
     document.fonts.ready.then(() => {
         ScrollTrigger.refresh();

@@ -13,7 +13,7 @@
 
             <div class="about-content">
                 <div class="freelance-badge">
-                    Available for Freelance
+                    Open to full-time roles
                 </div>
 
                 <span class="section-label">About</span>
@@ -21,7 +21,7 @@
                 <h2 class="about-heading">Building digital experiences that make an impact</h2>
 
                 <div class="about-text">
-                    <p>I'm a developer with 7+ years of experience building and maintaining enterprise web applications, CMS platforms, and integrated business systems. I love turning complex problems into elegant, accessible, user-focused solutions.</p>
+                    <p>I'm a developer with 8+ years of experience building web applications and CMS platforms. Most recently I spent four years at EBSCO Information Services, building React and Next.js features for a platform used by job seekers and employers and leading its accessibility work to WCAG 2.2 AA. I love turning complex problems into elegant, accessible, user-focused solutions.</p>
 
                     <p>I work across the stack with JavaScript, TypeScript, React, PHP, and ASP.NET C#, building REST APIs and reusable, scalable application architecture. I'm just as comfortable troubleshooting tricky production issues as I am shaping component systems documented in Storybook, collaborating with cross-functional Agile teams along the way.</p>
 
@@ -98,11 +98,60 @@
                 <h2 class="work-heading">Projects I've <span>Built</span></h2>
             </div>
 
-            @if($works->count())
+            @php
+                // The first three (by sort order) are featured as cards;
+                // the rest are listed compactly under "More work".
+                $featured = $works->take(3);
+                $moreWork = $works->slice(3);
+            @endphp
+
+            @if($featured->count())
                 <div class="work-list">
-                    @foreach ($works as $index => $work)
+                    @foreach ($featured->values() as $index => $work)
                         <x-work-card :work="$work" :index="$index + 1" />
                     @endforeach
+                </div>
+            @endif
+
+            @if($moreWork->count())
+                <div class="more-work">
+                    <h3 class="more-work-label">More work</h3>
+                    <ul class="more-work-list">
+                        @foreach ($moreWork as $work)
+                            @php
+                                $primaryUrl = $work->website_url ?: $work->github_url;
+                                $rawFeatures = str_ireplace(['<span>', '</span>'], ',', $work->features ?? '');
+                                $features = array_filter(array_map('trim', explode(',', strip_tags($rawFeatures))));
+                            @endphp
+                            <li class="more-work-item">
+                                <h4 class="more-work-title">
+                                    @if($primaryUrl)
+                                        <a href="{{ $primaryUrl }}" target="_blank" rel="noopener noreferrer">{{ $work->title }}</a>
+                                    @else
+                                        {{ $work->title }}
+                                    @endif
+                                </h4>
+                                <div class="more-work-body">
+                                    <p class="more-work-description">{{ strip_tags($work->description) }}</p>
+                                    @if(!empty($features))
+                                        <div class="project-tech">
+                                            @foreach($features as $feature)
+                                                <span>{{ $feature }}</span>
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="more-work-links">
+                                    @if(!empty($work->website_url))
+                                        <a href="{{ $work->website_url }}" target="_blank" rel="noopener noreferrer" class="project-link">Live Site</a>
+                                    @endif
+                                    @if(!empty($work->github_url))
+                                        <a href="{{ $work->github_url }}" target="_blank" rel="noopener noreferrer" class="project-link">GitHub</a>
+                                    @endif
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
                 </div>
             @endif
         </section>
@@ -114,7 +163,7 @@
             <h2 class="contact-heading">Let's work<br>together</h2>
 
             <p class="contact-subtext">
-                Have a project in mind? I'm always open to discussing new opportunities, creative ideas, or ways to bring your vision to life.
+                I'm looking for my next full-time frontend or full-stack role. Hiring, or have a project in mind? I'd love to hear from you.
             </p>
 
             <a href="mailto:sshrishti14@gmail.com" class="magnetic-btn">
@@ -124,6 +173,7 @@
             <div class="contact-socials">
                 <a href="https://github.com/ssharma14" target="_blank" class="social-link">GitHub</a>
                 <a href="https://www.linkedin.com/in/shrishti-s-4b03aa9a/" target="_blank" class="social-link">LinkedIn</a>
+                <a href="/Shrishti-Sharma-Resume.pdf" target="_blank" class="social-link">Resume</a>
             </div>
         </section>
 
