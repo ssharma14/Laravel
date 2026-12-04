@@ -33,8 +33,8 @@ class UpdateWorkDescriptionsSeeder extends Seeder
                 'img_path' => '/images/wordle.webp',
                 'sort_order' => 3,
                 'title' => 'Word Game',
-                'description' => 'A daily word-guessing game in React with 4, 5 and 6-letter modes, colour-coded feedback and an on-screen keyboard. A Payload CMS + MongoDB backend for accounts and stats is in progress.',
-                'features' => 'React, Vite, Payload CMS, Next.js, MongoDB',
+                'description' => 'A daily word-guessing game in React with 4, 5 and 6-letter modes, colour-coded feedback and an on-screen keyboard. Players can sign up to keep their stats and streaks, through a Payload CMS + MongoDB API running in Docker on Google Cloud Run.',
+                'features' => 'React, Vite, Payload CMS, Next.js, MongoDB, Docker, Cloud Run',
             ],
             'Skill Management' => [
                 'img_path' => '/images/skill-management.webp',
