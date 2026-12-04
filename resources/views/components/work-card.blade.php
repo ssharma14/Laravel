@@ -9,7 +9,7 @@
 <article class="project-card" data-cursor="view">
     <!-- Project Image -->
     <div class="project-image">
-        <img src="{{ $work->imageUrl() }}" alt="{{ $work->title }}" loading="lazy" />
+        <img src="{{ $work->imageUrl() }}" alt="Screenshot of {{ $work->title }}" width="1600" height="1000" loading="lazy" decoding="async" />
     </div>
 
     <!-- Project Info -->
@@ -22,7 +22,7 @@
                 {{ $work->title }}
             @endif
         </h3>
-        <p class="project-description">{!! Str::limit(strip_tags($work->description), 280) !!}</p>
+        <p class="project-description">{{ strip_tags($work->description) }}</p>
 
         @php
             // Features may be stored as comma-separated text or as <span>… </span> chips.

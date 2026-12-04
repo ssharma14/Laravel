@@ -10,6 +10,7 @@
             <a href="#about" class="nav-link">About</a>
             <a href="#work" class="nav-link">Work</a>
             <a href="#contact" class="nav-link">Contact</a>
+            <a href="/Shrishti-Sharma-Resume.pdf" target="_blank" class="nav-link">Resume</a>
         </div>
 
         <!-- Mobile Menu Button -->
@@ -31,4 +32,5 @@
     <a href="#about" class="nav-link">About</a>
     <a href="#work" class="nav-link">Work</a>
     <a href="#contact" class="nav-link">Contact</a>
+    <a href="/Shrishti-Sharma-Resume.pdf" target="_blank" class="nav-link">Resume</a>
 </div>
