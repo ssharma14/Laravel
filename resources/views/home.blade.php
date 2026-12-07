@@ -173,7 +173,6 @@
             <div class="contact-socials">
                 <a href="https://github.com/ssharma14" target="_blank" class="social-link">GitHub</a>
                 <a href="https://www.linkedin.com/in/shrishti-s-4b03aa9a/" target="_blank" class="social-link">LinkedIn</a>
-                <a href="/Shrishti-Sharma-Resume.pdf" target="_blank" class="social-link">Resume</a>
             </div>
         </section>
 

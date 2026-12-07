@@ -19,3 +19,8 @@ auth.json
 /composer.phar
 /.phpunit.cache
 /pint.json
+
+# Resume (kept out of the repo)
+/public/Shrishti-Sharma-Resume.pdf
+/public/files/resume.pdf
+/Shrishti-Sharma-Resume.pdf
