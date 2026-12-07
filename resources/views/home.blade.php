@@ -61,6 +61,7 @@
                         <span class="skill-item">Laravel <span class="years">3+ yrs</span></span>
                         <span class="skill-item">C# / ASP.NET Core</span>
                         <span class="skill-item">Node.js / Express</span>
+                        <span class="skill-item">GraphQL / Apollo</span>
                         <span class="skill-item">Next.js <span class="years">1.5+ yrs</span></span>
                         <span class="skill-item">WordPress <span class="years">4.5+ yrs</span></span>
                         <span class="skill-item">Drupal <span class="years">3+ yrs</span></span>
