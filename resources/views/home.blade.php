@@ -43,7 +43,7 @@
                 <div class="skills-group">
                     <h3 class="skills-group-title">Frontend</h3>
                     <div class="skills-pills">
-                        <span class="skill-item">React <span class="years">2+ yrs</span></span>
+                        <span class="skill-item">React <span class="years">3+ yrs</span></span>
                         <span class="skill-item">TypeScript <span class="years">2+ yrs</span></span>
                         <span class="skill-item">JavaScript <span class="years">8+ yrs</span></span>
                         <span class="skill-item">HTML <span class="years">8+ yrs</span></span>
