@@ -49,7 +49,7 @@ class UpdateWorkDescriptionsSeeder extends Seeder
             'Ogilvie LLP' => [
                 'img_path' => '/images/ogilvie-llp.webp',
                 'sort_order' => 6,
-                'description' => 'Custom WordPress site for the Ogilvie LLP law firm, built at Top Draw, with online payments through Moneris. Won an ACE Award for best website under $50K.',
+                'description' => 'Custom WordPress site for the Ogilvie LLP law firm, built at Web3, with online payments through Moneris. Won an ACE Award for best website under $50K.',
             ],
         ];
 
