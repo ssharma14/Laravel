@@ -349,6 +349,37 @@ body.is-loading .site-header {
     border-radius: 2px;
 }
 
+/* Skip link: off-screen until it receives keyboard focus (WCAG 2.4.1). */
+.skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: 600;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* The skip-link target takes focus programmatically; no ring needed. */
+#main-content:focus {
+    outline: none;
+}
+
+/* Close button inside the mobile menu. */
+#button-close:focus-visible,
+#nav-open-button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
 /* Mobile menu */
 .mobile-menu {
     position: fixed;
@@ -368,6 +399,8 @@ body.is-loading .site-header {
 .mobile-menu.active {
     opacity: 1;
     visibility: visible;
+    /* Become visible at once on open so focus can move into the menu straight away. */
+    transition: opacity 0.4s ease, visibility 0s;
 }
 
 .mobile-menu .nav-link {

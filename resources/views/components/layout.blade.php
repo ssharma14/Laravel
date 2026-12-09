@@ -28,8 +28,10 @@
         <title>Shrishti Sharma | Frontend Developer</title>
     </head>
     <body class="bg-black text-white font-body is-loading">
+        <a href="#main-content" class="skip-link">Skip to content</a>
+
         <!-- Reveal strips (vertical bars side by side) - organic staggered delays -->
-        <div id="preloader-strips" class="fixed inset-0 z-[60] flex flex-row pointer-events-none">
+        <div id="preloader-strips" aria-hidden="true" class="fixed inset-0 z-[60] flex flex-row pointer-events-none">
             <div class="preloader-strip flex-1 bg-[#f0fa00]" data-delay="0.3"></div>
             <div class="preloader-strip flex-1 bg-[#f0fa00]" data-delay="0.1"></div>
             <div class="preloader-strip flex-1 bg-[#f0fa00]" data-delay="0.25"></div>
@@ -43,7 +45,7 @@
         </div>
 
         <!-- Custom Cursor -->
-        <div id="cursor" class="cursor hidden md:block">
+        <div id="cursor" class="cursor hidden md:block" aria-hidden="true">
             <div class="cursor-dot"></div>
             <div class="cursor-outline"></div>
             <div class="cursor-text">View</div>

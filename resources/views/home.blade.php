@@ -1,5 +1,5 @@
 <x-layout>
-    <main>
+    <main id="main-content" tabindex="-1">
         <!-- Hero Section -->
         @include('_banner')
 
@@ -25,7 +25,7 @@
 
                     <p>I work across the stack with JavaScript, TypeScript, React, PHP, and ASP.NET C#, building REST APIs and reusable, scalable application architecture. I'm just as comfortable troubleshooting tricky production issues as I am shaping component systems documented in Storybook, collaborating with cross-functional Agile teams along the way.</p>
 
-                    <p>I've delivered award-winning projects including <a href="https://www.ogilvielaw.com/" target="_blank">Ogilvie</a> (ACE Award for best website under $50K), <a href="https://mcsnet.ca/" target="_blank">MCSnet</a>, <a href="https://kagcanada.ca/" target="_blank">KAG Canada</a>, and <a href="https://alwaysplumbing.ca/" target="_blank">Always Plumbing & Heating</a>.</p>
+                    <p>I've delivered award-winning projects including <a href="https://www.ogilvielaw.com/" target="_blank" rel="noopener noreferrer">Ogilvie<span class="sr-only"> (opens in a new tab)</span></a> (ACE Award for best website under $50K), <a href="https://mcsnet.ca/" target="_blank" rel="noopener noreferrer">MCSnet<span class="sr-only"> (opens in a new tab)</span></a>, <a href="https://kagcanada.ca/" target="_blank" rel="noopener noreferrer">KAG Canada<span class="sr-only"> (opens in a new tab)</span></a>, and <a href="https://alwaysplumbing.ca/" target="_blank" rel="noopener noreferrer">Always Plumbing & Heating<span class="sr-only"> (opens in a new tab)</span></a>.</p>
 
                     <p>When I'm not coding, you'll find me trekking through nature trails, sketching new ideas, or exploring Edmonton's food scene.</p>
                 </div>
@@ -127,7 +127,7 @@
                             <li class="more-work-item">
                                 <h4 class="more-work-title">
                                     @if($primaryUrl)
-                                        <a href="{{ $primaryUrl }}" target="_blank" rel="noopener noreferrer">{{ $work->title }}</a>
+                                        <a href="{{ $primaryUrl }}" target="_blank" rel="noopener noreferrer">{{ $work->title }}<span class="sr-only"> (opens in a new tab)</span></a>
                                     @else
                                         {{ $work->title }}
                                     @endif
@@ -144,10 +144,10 @@
                                 </div>
                                 <div class="more-work-links">
                                     @if(!empty($work->website_url))
-                                        <a href="{{ $work->website_url }}" target="_blank" rel="noopener noreferrer" class="project-link">Live Site</a>
+                                        <a href="{{ $work->website_url }}" target="_blank" rel="noopener noreferrer" class="project-link">Live Site<span class="sr-only"> (opens in a new tab)</span></a>
                                     @endif
                                     @if(!empty($work->github_url))
-                                        <a href="{{ $work->github_url }}" target="_blank" rel="noopener noreferrer" class="project-link">GitHub</a>
+                                        <a href="{{ $work->github_url }}" target="_blank" rel="noopener noreferrer" class="project-link">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
                                     @endif
                                 </div>
                             </li>
@@ -172,11 +172,12 @@
             </a>
 
             <div class="contact-socials">
-                <a href="https://github.com/ssharma14" target="_blank" class="social-link">GitHub</a>
-                <a href="https://www.linkedin.com/in/shrishti-s-4b03aa9a/" target="_blank" class="social-link">LinkedIn</a>
+                <a href="https://github.com/ssharma14" target="_blank" rel="noopener noreferrer" class="social-link">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="https://www.linkedin.com/in/shrishti-s-4b03aa9a/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
         </section>
 
-        @include('_footer')
     </main>
+
+    @include('_footer')
 </x-layout>

@@ -4,15 +4,24 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Respect the OS "reduce motion" setting: content appears in place, nothing slides or fades in.
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Fired after DOMContentLoaded finishes, so listeners registered later in that handler still hear it.
+const announcePreloaderComplete = () => {
+    setTimeout(() => window.dispatchEvent(new CustomEvent('preloaderComplete')), 0);
+};
+
 class RevealAnimation {
     constructor() {
         this.stripsContainer = document.getElementById('preloader-strips');
 
-        if (this.stripsContainer) {
+        if (this.stripsContainer && !prefersReducedMotion) {
             this.init();
         } else {
+            if (this.stripsContainer) this.stripsContainer.style.display = 'none';
             document.body.classList.remove('is-loading');
-            window.dispatchEvent(new CustomEvent('preloaderComplete'));
+            announcePreloaderComplete();
         }
     }
 
@@ -177,24 +186,42 @@ class TextSplitter {
     static splitChars(element) {
         const text = element.textContent;
         element.innerHTML = '';
-        element.setAttribute('aria-label', text);
+
+        // Screen readers read this whole word; the per-letter spans are visual only,
+        // otherwise some (e.g. VoiceOver) spell the text out one letter at a time.
+        const label = document.createElement('span');
+        label.className = 'sr-only';
+        label.textContent = text;
+        element.appendChild(label);
+
+        const visual = document.createElement('span');
+        visual.setAttribute('aria-hidden', 'true');
+        element.appendChild(visual);
 
         text.split('').forEach((char) => {
             const span = document.createElement('span');
             span.className = 'char';
             span.style.display = 'inline-block';
             span.textContent = char === ' ' ? ' ' : char;
-            element.appendChild(span);
+            visual.appendChild(span);
         });
 
-        return element.querySelectorAll('.char');
+        return visual.querySelectorAll('.char');
     }
 
     static splitWords(element) {
         const text = element.textContent;
         const words = text.split(' ');
         element.innerHTML = '';
-        element.setAttribute('aria-label', text);
+
+        const label = document.createElement('span');
+        label.className = 'sr-only';
+        label.textContent = text;
+        element.appendChild(label);
+
+        const visual = document.createElement('span');
+        visual.setAttribute('aria-hidden', 'true');
+        element.appendChild(visual);
 
         words.forEach((word, i) => {
             const wordWrapper = document.createElement('span');
@@ -208,16 +235,16 @@ class TextSplitter {
             wordInner.textContent = word;
 
             wordWrapper.appendChild(wordInner);
-            element.appendChild(wordWrapper);
+            visual.appendChild(wordWrapper);
 
             if (i < words.length - 1) {
                 const space = document.createElement('span');
                 space.innerHTML = '&nbsp;';
-                element.appendChild(space);
+                visual.appendChild(space);
             }
         });
 
-        return element.querySelectorAll('.word-inner');
+        return visual.querySelectorAll('.word-inner');
     }
 
     static splitLines(element) {
@@ -256,6 +283,13 @@ class HeroAnimations {
         const heroTagline = this.hero.querySelector('.hero-tagline');
         const heroCta = this.hero.querySelector('.hero-cta');
         const scrollIndicator = this.hero.querySelector('.scroll-indicator');
+
+        if (prefersReducedMotion) {
+            // Show everything in place: no letter split, no slide-in, no rotating roles.
+            gsap.set([header, heroRoles, heroTagline, heroCta, scrollIndicator].filter(Boolean), { opacity: 1, y: 0 });
+            if (heroName) heroName.classList.add('ready');
+            return;
+        }
 
         const tl = gsap.timeline({ delay: 0.1 });
 
@@ -415,6 +449,12 @@ class ScrollAnimations {
         const aboutSection = document.querySelector('.about-section');
         if (!aboutSection) return;
 
+        if (prefersReducedMotion) {
+            // The paragraphs start hidden in CSS; show them without animating.
+            gsap.set(aboutSection.querySelectorAll('.about-text p'), { opacity: 1, y: 0 });
+            return;
+        }
+
         const aboutImage = aboutSection.querySelector('.about-image');
         if (aboutImage) {
             gsap.from(aboutImage, {
@@ -481,7 +521,7 @@ class ScrollAnimations {
         const section = document.querySelector('.skills-marquee-section');
         if (!section) return;
 
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (prefersReducedMotion) return;
 
         const header = section.querySelector('.skills-header');
         const groups = section.querySelectorAll('.skills-group');
@@ -534,9 +574,7 @@ class ScrollAnimations {
         const cards = gsap.utils.toArray('.project-card');
         if (!cards.length) return;
 
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (reduceMotion) return;
+        if (prefersReducedMotion) return;
 
         // Fade the featured cards up together, slightly staggered.
         gsap.from(cards, {
@@ -557,7 +595,7 @@ class ScrollAnimations {
 
     animateContactSection() {
         const contactSection = document.querySelector('.contact-section');
-        if (!contactSection) return;
+        if (!contactSection || prefersReducedMotion) return;
 
         const heading = contactSection.querySelector('.contact-heading');
         const subtext = contactSection.querySelector('.contact-subtext');
@@ -640,26 +678,70 @@ class MobileNav {
     }
 
     init() {
-        this.btn.addEventListener('click', () => this.toggle());
+        this.btn.addEventListener('click', () => this.open());
 
         if (this.closeBtn) {
-            this.closeBtn.addEventListener('click', () => this.toggle());
+            this.closeBtn.addEventListener('click', () => this.close({ restoreFocus: true }));
         }
 
-        const links = this.menu.querySelectorAll('a');
-        links.forEach(link => {
-            link.addEventListener('click', () => this.close());
+        // A menu link scrolls to its section; let focus follow the link, not the button.
+        this.menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => this.close({ restoreFocus: false }));
+        });
+
+        this.menu.addEventListener('keydown', (e) => this.onKeydown(e));
+
+        // If the viewport grows past the mobile breakpoint, the menu button disappears.
+        window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+            if (e.matches && this.isOpen()) this.close({ restoreFocus: false });
         });
     }
 
-    toggle() {
-        this.menu.classList.toggle('active');
-        document.body.style.overflow = this.menu.classList.contains('active') ? 'hidden' : '';
+    isOpen() {
+        return this.menu.classList.contains('active');
     }
 
-    close() {
+    focusables() {
+        return Array.from(this.menu.querySelectorAll('a[href], button:not([disabled])'));
+    }
+
+    open() {
+        this.menu.classList.add('active');
+        this.btn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        // Visibility switches with a transition; wait a frame so the element can take focus.
+        requestAnimationFrame(() => (this.closeBtn || this.focusables()[0])?.focus());
+    }
+
+    close({ restoreFocus }) {
+        if (!this.isOpen()) return;
         this.menu.classList.remove('active');
+        this.btn.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
+        if (restoreFocus) this.btn.focus();
+    }
+
+    onKeydown(e) {
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            this.close({ restoreFocus: true });
+            return;
+        }
+
+        // Keep Tab cycling inside the open menu (it covers the whole page).
+        if (e.key !== 'Tab') return;
+        const items = this.focusables();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
     }
 }
 
