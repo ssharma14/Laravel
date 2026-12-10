@@ -15,9 +15,14 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="robots" content="noindex, nofollow">
         <meta name="description" content="Shrishti Sharma - Frontend Developer specializing in React, Drupal, and modern web experiences. Open to full-time frontend and full-stack roles.">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+
+        <!-- Favicon -->
+        <link rel="icon" href="{{ url('/favicon.ico') }}" sizes="48x48">
+        <link rel="icon" href="{{ url('/icon-192.png') }}" type="image/png" sizes="192x192">
+        <link rel="apple-touch-icon" href="{{ url('/apple-touch-icon.png') }}">
+        <meta name="theme-color" content="#000000">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">

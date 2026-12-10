@@ -580,7 +580,7 @@ body.is-loading .site-header {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 6rem;
-        align-items: start;
+        align-items: center;
     }
 }
 
@@ -598,8 +598,6 @@ body.is-loading .site-header {
 @media (min-width: 1024px) {
     .about-image-wrapper {
         margin-bottom: 0;
-        position: sticky;
-        top: 8rem;
     }
 }
 
