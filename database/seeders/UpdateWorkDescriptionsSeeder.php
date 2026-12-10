@@ -49,7 +49,7 @@ class UpdateWorkDescriptionsSeeder extends Seeder
             'Ogilvie LLP' => [
                 'img_path' => '/images/ogilvie-llp.webp',
                 'sort_order' => 6,
-                'description' => 'Custom WordPress site for the Ogilvie LLP law firm, built at Web3, with online payments through Moneris. Won an ACE Award for best website under $50K.',
+                'description' => 'A custom WordPress website developed for Ogilvie LLP while at Web3, featuring Moneris online payment integration. The project subsequently won the 2018 ACE Award in the Website Under $50,000 category.',
             ],
         ];
 
