@@ -12,7 +12,7 @@
 
         <!-- Tagline -->
         <div class="hero-tagline">
-            <p>I craft fast, accessible, and visually stunning web experiences.</p>
+            <p>I build accessible, performant and thoughtfully designed web applications that simplify complex problems.</p>
         </div>
 
         <!-- CTA Buttons -->
