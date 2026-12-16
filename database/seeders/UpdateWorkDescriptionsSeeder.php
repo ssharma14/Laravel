@@ -26,8 +26,8 @@ class UpdateWorkDescriptionsSeeder extends Seeder
             'Oilers Analytics' => [
                 'img_path' => '/images/oilers-analytics.webp',
                 'sort_order' => 2,
-                'description' => 'Live Edmonton Oilers dashboard on the NHL API: D3.js shot maps, Chart.js Corsi game-flow, player radar and recent-form charts. The React client uses Apollo Client and GraphQL, served by an Apollo Server + Express API with validation, caching and tests.',
-                'features' => 'React, TypeScript, GraphQL, Apollo, D3.js, Chart.js, Tailwind, Node.js, Express',
+                'description' => 'Live Edmonton Oilers dashboard on the NHL API: D3.js shot maps, Chart.js Corsi game-flow, player radar and recent-form charts, served over GraphQL by an Apollo Server + Express API. An "Ask about the season" box uses RAG: a LangGraph flow classifies each question, pulls the right stats from a Qdrant vector database with metadata filters, and an LLM answers from those stats only.',
+                'features' => 'React, TypeScript, GraphQL, Apollo, D3.js, Chart.js, Node.js, Express, RAG, LangGraph, Qdrant',
             ],
             'Wordle' => [
                 'img_path' => '/images/wordle.webp',
